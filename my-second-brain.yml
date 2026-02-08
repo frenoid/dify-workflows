@@ -9,13 +9,21 @@ dependencies:
 - current_identifier: null
   type: marketplace
   value:
-    marketplace_plugin_unique_identifier: langgenius/ollama:0.0.7@8fc496b3892344da47db6125c76fc0dbfd8020753f198032751d83f561d9443e
+    marketplace_plugin_unique_identifier: langgenius/openai_api_compatible:0.0.34@e48cbbb045473a9d04289becacf7626701e9d1b9c860fe5d9a4b87ad7fdb62bd
     version: null
 kind: app
 version: 0.5.0
 workflow:
   conversation_variables: []
   environment_variables:
+  - description: ''
+    id: 931d9d0c-ee90-403c-95aa-204d2a2e8884
+    name: telegram_bot_token
+    selector:
+    - env
+    - telegram_bot_token
+    value: ''
+    value_type: secret
   - description: ''
     id: 57c7ab42-a8eb-404d-bac4-c2a75cb2fe1d
     name: notion_api_key
@@ -48,9 +56,11 @@ workflow:
       - remote_url
       enabled: false
       fileUploadConfig:
+        attachment_image_file_size_limit: 2
         audio_file_size_limit: 50
         batch_count_limit: 5
         file_size_limit: 15
+        file_upload_limit: 50
         image_file_batch_limit: 10
         image_file_size_limit: 10
         single_chunk_attachment_limit: 10
@@ -79,18 +89,6 @@ workflow:
       voice: ''
   graph:
     edges:
-    - data:
-        isInIteration: false
-        isInLoop: false
-        sourceType: start
-        targetType: question-classifier
-      id: 1770540868110-source-1770541018855-target
-      source: '1770540868110'
-      sourceHandle: source
-      target: '1770541018855'
-      targetHandle: target
-      type: custom
-      zIndex: 0
     - data:
         isInIteration: false
         isInLoop: false
@@ -148,34 +146,41 @@ workflow:
       targetHandle: target
       type: custom
       zIndex: 0
-    nodes:
     - data:
-        selected: false
-        title: User Input
-        type: start
-        variables:
-        - default: ''
-          hint: ''
-          label: tgram_message
-          max_length: 1000
-          options: []
-          placeholder: ''
-          required: true
-          type: paragraph
-          variable: tgram_message
-      height: 109
-      id: '1770540868110'
-      position:
-        x: 67
-        y: 261
-      positionAbsolute:
-        x: 67
-        y: 261
-      selected: false
-      sourcePosition: right
-      targetPosition: left
+        isInLoop: false
+        sourceType: code
+        targetType: question-classifier
+      id: 1770572319711-source-1770541018855-target
+      source: '1770572319711'
+      sourceHandle: source
+      target: '1770541018855'
+      targetHandle: target
       type: custom
-      width: 242
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: http-request
+      id: 1770566297623-source-1770572848910-target
+      source: '1770566297623'
+      sourceHandle: source
+      target: '1770572848910'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: trigger-plugin
+        targetType: code
+      id: 1770573519453-source-1770572319711-target
+      source: '1770573519453'
+      sourceHandle: source
+      target: '1770572319711'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
     - data:
         classes:
         - id: '1'
@@ -190,7 +195,8 @@ workflow:
             github side-projects, side hustles that earn an income and anything which
             is intended to lead to a concrete action or outcome. If the message concerns
             doing something at a certain date and it has a professional or learning
-            outcome, it belongs in the project category.
+            outcome, it belongs in the project category. If the message goes "I want
+            to do x at y time", it fits under the projects category
         - id: '1770541087156'
           name: Idea - Messages about ideas such as developments in AI, stock market
             movements and property investments. This includes self-improvement ideas.
@@ -210,10 +216,10 @@ workflow:
             temperature: 0.7
           mode: chat
           name: gpt-oss:20b
-          provider: langgenius/ollama/ollama
+          provider: langgenius/openai_api_compatible/openai_api_compatible
         query_variable_selector:
-        - '1770540868110'
-        - tgram_message
+        - '1770572319711'
+        - message
         selected: false
         title: Question Classifier
         type: question-classifier
@@ -222,11 +228,11 @@ workflow:
       height: 246
       id: '1770541018855'
       position:
-        x: 382
-        y: 282
+        x: 114.35423265940472
+        y: 261.1105742563438
       positionAbsolute:
-        x: 382
-        y: 282
+        x: 114.35423265940472
+        y: 261.1105742563438
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -242,7 +248,7 @@ workflow:
           class_name:
             children: null
             type: string
-        selected: false
+        selected: true
         title: python-handler
         type: code
         variables:
@@ -252,19 +258,19 @@ workflow:
           value_type: string
           variable: classifier
         - value_selector:
-          - '1770540868110'
-          - tgram_message
+          - '1770572319711'
+          - message
           value_type: string
           variable: tgram_message
       height: 52
       id: '1770542981952'
       position:
-        x: 804
-        y: 350
+        x: 499.7977376080063
+        y: 231.19139108295525
       positionAbsolute:
-        x: 804
-        y: 350
-      selected: false
+        x: 499.7977376080063
+        y: 231.19139108295525
+      selected: true
       sourcePosition: right
       targetPosition: left
       type: custom
@@ -292,7 +298,7 @@ workflow:
 
                           "text": {
 
-                            "content": "{{#1770540868110.tgram_message#}}"
+                            "content": "{{#1770572319711.message#}}"
 
                           }
 
@@ -338,6 +344,80 @@ workflow:
         retry_config:
           max_retries: 3
           retry_enabled: true
+          retry_interval: 247
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: Write to Notion DB
+        type: http-request
+        url: https://api.notion.com/v1/pages
+        variables: []
+      height: 138
+      id: '1770566297623'
+      position:
+        x: 820.6859554284363
+        y: 164.606346525051
+      positionAbsolute:
+        x: 820.6859554284363
+        y: 164.606346525051
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "\ndef main(message: str):\n    print(message)\n    return {\n     \
+          \   \"message\": message,\n    }\n"
+        code_language: python3
+        outputs:
+          message:
+            children: null
+            type: string
+        selected: false
+        title: Object Parser
+        type: code
+        variables:
+        - value_selector:
+          - '1770573519453'
+          - message
+          - text
+          value_type: object
+          variable: message
+      height: 52
+      id: '1770572319711'
+      position:
+        x: 119.57373259793587
+        y: 116.2139009733286
+      positionAbsolute:
+        x: 119.57373259793587
+        y: 116.2139009733286
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - id: key-value-212
+            key: ''
+            type: text
+            value: "{\n  \"chat_id\": {{#1770573519453.message.chat.id#}}\n  \"text\"\
+              : \"Your message was classified under {{#1770542981952.class_name#}}\"\
+              \n}"
+          type: json
+        headers: ''
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
           retry_interval: 100
         selected: false
         ssl_verify: true
@@ -345,25 +425,54 @@ workflow:
           max_connect_timeout: 0
           max_read_timeout: 0
           max_write_timeout: 0
-        title: HTTP Request
+        title: Reply to Telegram
         type: http-request
-        url: https://api.notion.com/v1/pages
+        url: https://api.telegram.org/bot{{#env.telegram_bot_token#}}/sendMessage
         variables: []
-      height: 138
-      id: '1770566297623'
+      height: 158
+      id: '1770572848910'
       position:
-        x: 1151
-        y: 350
+        x: 1190.5765890953187
+        y: 190.71812870462128
       positionAbsolute:
-        x: 1151
-        y: 350
-      selected: true
+        x: 1190.5765890953187
+        y: 190.71812870462128
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: ''
+        event_name: message_received
+        event_parameters:
+          chat_type:
+            type: constant
+            value: private
+          text_contains:
+            type: constant
+            value: ''
+        plugin_id: langgenius/telegram_trigger
+        plugin_unique_identifier: langgenius/telegram_trigger:0.0.1@c98ba895b32e538362cfbc45cc5ef0cf57d66e979942541044ba0644088d85aa
+        provider_id: langgenius/telegram_trigger/telegram_trigger
+        subscription_id: ''
+        title: Message Received
+        type: trigger-plugin
+      height: 85
+      id: '1770573519453'
+      position:
+        x: -239.46327237115568
+        y: 76.49094057580119
+      positionAbsolute:
+        x: -239.46327237115568
+        y: 76.49094057580119
+      selected: false
       sourcePosition: right
       targetPosition: left
       type: custom
       width: 242
     viewport:
-      x: 143.57502213106272
-      y: 95.7146768336811
+      x: 213.4139628803357
+      y: 145.41270017513608
       zoom: 0.7659377618295199
   rag_pipeline_variables: []
