@@ -1,0 +1,492 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: daily-report-second-brain
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/notion:0.0.3@583fd187a13dcdd79e8f66313e8d452c437692106e1a4ef1020eb9158118317d
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/openai_api_compatible:0.0.34@e48cbbb045473a9d04289becacf7626701e9d1b9c860fe5d9a4b87ad7fdb62bd
+    version: null
+kind: app
+version: 0.5.0
+workflow:
+  conversation_variables: []
+  environment_variables:
+  - description: ''
+    id: d7a1656d-6ced-4a55-b3d6-978f9bb42b37
+    name: chat_id
+    selector:
+    - env
+    - chat_id
+    value: '430308078'
+    value_type: string
+  - description: ''
+    id: 931d9d0c-ee90-403c-95aa-204d2a2e8884
+    name: telegram_bot_token
+    selector:
+    - env
+    - telegram_bot_token
+    value: ''
+    value_type: secret
+  - description: ''
+    id: 57c7ab42-a8eb-404d-bac4-c2a75cb2fe1d
+    name: notion_api_key
+    selector:
+    - env
+    - notion_api_key
+    value: ''
+    value_type: secret
+  - description: Notion database id. Link https://www.notion.so/3011f9566da980208c2ed8ab1cc8da78?v=3011f9566da980cf9362000ceb2a4366
+    id: fefa4e04-1c14-4a8d-936c-4ac0d1adef37
+    name: db_id
+    selector:
+    - env
+    - db_id
+    value: 3011f9566da980208c2ed8ab1cc8da78
+    value_type: string
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 50
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: trigger-schedule
+        targetType: tool
+      id: 1770658626235-source-1770659301834-target
+      source: '1770658626235'
+      sourceHandle: source
+      target: '1770659301834'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1770659301834-source-1770659885932-target
+      source: '1770659301834'
+      sourceHandle: source
+      target: '1770659885932'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1770659885932-source-1770663139952-target
+      source: '1770659885932'
+      sourceHandle: source
+      target: '1770663139952'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: http-request
+      id: 1770663139952-source-1770572848910-target
+      source: '1770663139952'
+      sourceHandle: source
+      target: '1770572848910'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - id: key-value-212
+            key: ''
+            type: text
+            value: "{\n  \"chat_id\": {{#env.chat_id#}}\n  \"text\": \"{{#1770663139952.text#}}\"\
+              \n}"
+          type: json
+        headers: ''
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: Reply to Telegram
+        type: http-request
+        url: https://api.telegram.org/bot{{#env.telegram_bot_token#}}/sendMessage
+        variables: []
+      height: 158
+      id: '1770572848910'
+      position:
+        x: 895.5134504661744
+        y: -22.09289605887645
+      positionAbsolute:
+        x: 895.5134504661744
+        y: -22.09289605887645
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        config:
+          frequency: daily
+          mode: visual
+          timezone: UTC
+          visual_config:
+            monthly_days:
+            - 1
+            on_minute: 0
+            time: 12:00 AM
+            weekdays:
+            - sun
+        frequency: daily
+        mode: visual
+        selected: true
+        timezone: America/New_York
+        title: Schedule Trigger
+        type: trigger-schedule
+        visual_config:
+          monthly_days:
+          - 1
+          on_minute: 0
+          time: 9:30 AM
+          weekdays:
+          - sun
+      height: 130
+      id: '1770658626235'
+      position:
+        x: -413.10662386529805
+        y: -5.761173289845161
+      positionAbsolute:
+        x: -413.10662386529805
+        y: -5.761173289845161
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        is_team_authorization: false
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The ID of the Notion database to query
+            ja_JP: 照会する Notion データベースの ID
+            pt_BR: O ID do banco de dados do Notion a ser consultado
+            zh_Hans: 要查询的 Notion 数据库的 ID
+          label:
+            en_US: Database ID
+            ja_JP: データベース ID
+            pt_BR: ID do Banco de Dados
+            zh_Hans: 数据库 ID
+          llm_description: The ID of the Notion database to query. This can be found
+            in the database URL or page URL after the workspace name and slash.
+          max: null
+          min: null
+          name: database_id
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Property name to filter by (optional)
+            ja_JP: フィルタリングするプロパティ名（オプション）
+            pt_BR: Nome da propriedade para filtrar (opcional)
+            zh_Hans: 要筛选的属性名称（可选）
+          label:
+            en_US: Filter Property
+            ja_JP: フィルタープロパティ
+            pt_BR: Propriedade de Filtro
+            zh_Hans: 筛选属性
+          llm_description: Optional property name to filter by. If provided, filter_value
+            must also be provided.
+          max: null
+          min: null
+          name: filter_property
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Value to filter by (optional)
+            ja_JP: フィルタリングする値（オプション）
+            pt_BR: Valor para filtrar (opcional)
+            zh_Hans: 要筛选的值（可选）
+          label:
+            en_US: Filter Value
+            ja_JP: フィルター値
+            pt_BR: Valor do Filtro
+            zh_Hans: 筛选值
+          llm_description: Optional value to filter by. Works with filter_property
+            to create a simple equals filter.
+          max: null
+          min: null
+          name: filter_value
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: 10
+          form: llm
+          human_description:
+            en_US: Maximum number of database records to return
+            ja_JP: 返すデータベースレコードの最大数
+            pt_BR: Número máximo de registros do banco de dados a retornar
+            zh_Hans: 返回的数据库记录的最大数量
+          label:
+            en_US: Maximum Results
+            ja_JP: 最大結果数
+            pt_BR: Resultados Máximos
+            zh_Hans: 最大结果数
+          llm_description: The maximum number of database records to return. Default
+            is 10.
+          max: null
+          min: null
+          name: limit
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        params:
+          database_id: ''
+          filter_property: ''
+          filter_value: ''
+          limit: ''
+        plugin_id: langgenius/notion
+        plugin_unique_identifier: langgenius/notion:0.0.3@583fd187a13dcdd79e8f66313e8d452c437692106e1a4ef1020eb9158118317d
+        provider_icon: https://cloud.dify.ai/console/api/workspaces/current/plugin/icon?tenant_id=1407132f-e131-4451-8c21-b41eacb64987&filename=740eda3f763068581f174dd69e72d23041e6302861d68068c77cc17bf1de369d.svg
+        provider_id: langgenius/notion/notion
+        provider_name: langgenius/notion/notion
+        provider_type: builtin
+        selected: false
+        title: get-open-projects
+        tool_configurations: {}
+        tool_description: Query and filter data from a Notion database
+        tool_label: Query Notion Database
+        tool_name: query_database
+        tool_node_version: '2'
+        tool_parameters:
+          database_id:
+            type: mixed
+            value: '{{#env.db_id#}}'
+          filter_property:
+            type: mixed
+            value: bucket
+          filter_value:
+            type: mixed
+            value: Projects
+          limit:
+            type: constant
+            value: 10
+        type: tool
+      height: 52
+      id: '1770659301834'
+      position:
+        x: -118.94015851916902
+        y: -106.18096042484699
+      positionAbsolute:
+        x: -118.94015851916902
+        y: -106.18096042484699
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "\ndef main(Njson):\n    import datetime\n\n    projects_due_date =\
+          \ []\n    context_ready = []\n    for project in Njson[0][\"results\"]:\n\
+          \        if project[\"properties\"][\"due_date\"] is None:\n           \
+          \ due_date = (datetime.date.today() + datetime.timedelta(days=7)).strftime('%Y-%m-%d')\n\
+          \        else:\n            due_date = project[\"properties\"][\"due_date\"\
+          ][\"start\"]\n            \n        projects_due_date.append({\n       \
+          \     \"message\": project[\"properties\"][\"message\"],\n            \"\
+          due_date\": due_date\n        })\n        msg = project[\"properties\"][\"\
+          message\"],\n        context_ready.append(\n            {\"content\": f\"\
+          The item {msg} is due on {due_date}\"}\n        )\n        pass\n\n    return\
+          \ {\n        \"raw\": Njson[0][\"results\"],\n        \"formatted\": projects_due_date,\n\
+          \        \"context_ready\": context_ready\n    }\n"
+        code_language: python3
+        outputs:
+          context_ready:
+            children: null
+            type: array[object]
+          formatted:
+            children: null
+            type: array[object]
+          raw:
+            children: null
+            type: array[object]
+        selected: false
+        title: Get Due Projects
+        type: code
+        variables:
+        - value_selector:
+          - '1770659301834'
+          - json
+          value_type: array[object]
+          variable: Njson
+      height: 52
+      id: '1770659885932'
+      position:
+        x: 158.25364841023918
+        y: 45.26737621666062
+      positionAbsolute:
+        x: 158.25364841023918
+        y: 45.26737621666062
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1770659885932'
+          - context_ready
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-oss:20b
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - id: 61a04e8a-5959-47bd-8bdb-0ebc6cf7d492
+          role: system
+          text: 'You are a personal assistant in charge of reminding people of open
+            projects with due dates in their lives. This reminder must be delivered
+            as a daily reminder in less than 150 words .
+
+
+            The project and the due date will be given in this format. The example
+            is closed in triple quotes
+
+            """
+
+            [
+
+              {
+
+                  "due_date": "2026-03-31",
+
+                  "message": "Build a computer capable of LLM inferencing"
+
+              }
+
+            ]
+
+            """'
+        - id: f7e194f3-51a2-45aa-a9b1-ac2bfa567fcd
+          role: user
+          text: 'Here are the open projects as of today
+
+            {{#context#}}'
+        selected: false
+        title: LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1770663139952'
+      position:
+        x: 487.671019698788
+        y: -89.2083020081263
+      positionAbsolute:
+        x: 487.671019698788
+        y: -89.2083020081263
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: 487.4139628803357
+      y: 250.412700175136
+      zoom: 0.7659377618295199
+  rag_pipeline_variables: []
