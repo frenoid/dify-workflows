@@ -182,11 +182,11 @@ workflow:
       height: 158
       id: '1770572848910'
       position:
-        x: 895.5134504661744
-        y: -22.09289605887645
+        x: 879.8463811584322
+        y: 84.96541087736169
       positionAbsolute:
-        x: 895.5134504661744
-        y: -22.09289605887645
+        x: 879.8463811584322
+        y: 84.96541087736169
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -206,7 +206,7 @@ workflow:
             - sun
         frequency: daily
         mode: visual
-        selected: true
+        selected: false
         timezone: America/New_York
         title: Schedule Trigger
         type: trigger-schedule
@@ -214,7 +214,7 @@ workflow:
           monthly_days:
           - 1
           on_minute: 0
-          time: 9:30 AM
+          time: 8:30 PM
           weekdays:
           - sun
       height: 130
@@ -225,7 +225,7 @@ workflow:
       positionAbsolute:
         x: -413.10662386529805
         y: -5.761173289845161
-      selected: true
+      selected: false
       sourcePosition: right
       targetPosition: left
       type: custom
@@ -363,34 +363,39 @@ workflow:
             value: Projects
           limit:
             type: constant
-            value: 10
+            value: 10000
         type: tool
       height: 52
       id: '1770659301834'
       position:
         x: -118.94015851916902
-        y: -106.18096042484699
+        y: -107.4865495338255
       positionAbsolute:
         x: -118.94015851916902
-        y: -106.18096042484699
+        y: -107.4865495338255
       selected: false
       sourcePosition: right
       targetPosition: left
       type: custom
       width: 242
     - data:
-        code: "\ndef main(Njson):\n    import datetime\n\n    projects_due_date =\
-          \ []\n    context_ready = []\n    for project in Njson[0][\"results\"]:\n\
-          \        if project[\"properties\"][\"due_date\"] is None:\n           \
-          \ due_date = (datetime.date.today() + datetime.timedelta(days=7)).strftime('%Y-%m-%d')\n\
-          \        else:\n            due_date = project[\"properties\"][\"due_date\"\
-          ][\"start\"]\n            \n        projects_due_date.append({\n       \
-          \     \"message\": project[\"properties\"][\"message\"],\n            \"\
-          due_date\": due_date\n        })\n        msg = project[\"properties\"][\"\
-          message\"],\n        context_ready.append(\n            {\"content\": f\"\
-          The item {msg} is due on {due_date}\"}\n        )\n        pass\n\n    return\
-          \ {\n        \"raw\": Njson[0][\"results\"],\n        \"formatted\": projects_due_date,\n\
-          \        \"context_ready\": context_ready\n    }\n"
+        code: "\ndef main(Njson):\n    from datetime import timedelta, date, datetime\n\
+          \n    date_format = \"%Y-%m-%d\"\n    projects_due_date = []\n    context_ready\
+          \ = []\n    for project in Njson[0][\"results\"]:\n        if project[\"\
+          properties\"][\"due_date\"] is None:\n            due_date = (date.today()\
+          \ + timedelta(days=7)).strftime(date_format)\n        else:\n          \
+          \  due_date = project[\"properties\"][\"due_date\"][\"start\"]\n\n     \
+          \   due_date_dt = datetime.strptime(due_date, date_format).date()\n    \
+          \    # Only add projects due in the next 7 days\n        if due_date_dt\
+          \ <= date.today() and date.today() + timedelta(days=7):\n            projects_due_date.append({\n\
+          \                \"message\": project[\"properties\"][\"message\"],\n  \
+          \              \"due_date\": due_date\n            })\n            msg =\
+          \ project[\"properties\"][\"message\"].replace(\"(')\", \"\").replace(\"\
+          ',)\", \"\")\n            \n            context_ready.append(\n        \
+          \        {\"content\": f\"The item {msg} is due on {due_date}\"}\n     \
+          \       )\n\n    return {\n        \"raw\": Njson[0][\"results\"],\n   \
+          \     \"formatted\": projects_due_date,\n        \"context_ready\": context_ready\n\
+          \    }\n"
         code_language: python3
         outputs:
           context_ready:
@@ -414,11 +419,11 @@ workflow:
       height: 52
       id: '1770659885932'
       position:
-        x: 158.25364841023918
-        y: 45.26737621666062
+        x: 160.86482662819628
+        y: 43.9617871076821
       positionAbsolute:
-        x: 158.25364841023918
-        y: 45.26737621666062
+        x: 160.86482662819628
+        y: 43.9617871076821
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -467,7 +472,7 @@ workflow:
           text: 'Here are the open projects as of today
 
             {{#context#}}'
-        selected: false
+        selected: true
         title: LLM
         type: llm
         vision:
@@ -480,13 +485,13 @@ workflow:
       positionAbsolute:
         x: 487.671019698788
         y: -89.2083020081263
-      selected: false
+      selected: true
       sourcePosition: right
       targetPosition: left
       type: custom
       width: 242
     viewport:
-      x: 487.4139628803357
-      y: 250.412700175136
+      x: 496.4139628803357
+      y: 349.412700175136
       zoom: 0.7659377618295199
   rag_pipeline_variables: []
